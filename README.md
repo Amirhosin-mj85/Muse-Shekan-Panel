@@ -1,22 +1,34 @@
-# Amirhm — Offline Cyberpunk Personal CMS
+# ✦ پنل میوز شکن — Muse Shekan Panel
 
-A lightweight WordPress-style personal content site made with only HTML, CSS and vanilla JavaScript.
+محیط اصلی **نوا**، سازنده و توسعه‌دهنده: **تیم رسانه ای ثارالله-واحد مهندسی و امنیت شبکه(اینترنت،رفع فیلترینگ،دکتری و هلدینگ ارتباطات و فناوری اطلاعات)**، با همه‌ی امکانات پروژه‌ی **امیرنت** روی **Cloudflare Workers + D1**.
 
-## Files
-- `index.html` — public posts
-- `login.html` / `register.html` — demo authentication
-- `dashboard.html` — create/edit/delete your own posts
-- `admin.html` — admin management
-- `chatgpt.html` — fake offline Pro ChatGPT UI
-- `style.css` — cyberpunk theme
-- `app.js` — all application logic
+## 🔑 رمز پیش‌فرض مدیر
 
-## Run
-No server, package manager, framework or build step is required. Open `index.html` directly, or enable GitHub Pages for the repository.
+**رمز پیش‌فرض مدیر: Sarallah-1405**
 
-## Demo admin
-- Username: `admin`
-- Password: `admin123`
+بدون هیچ توکنی، با همین رمز پیش‌فرض وارد پنل شوید. ⚠️ برای امنیت بیشتر،
+بعد از اولین ورود حتماً رمز را از بخش «تغییر رمز مدیر» داخل خود پنل عوض کنید.
+تغییر رمز هر چند بار دلخواه ممکن است؛ بعد از تغییر، فقط رمز جدید کار می‌کند
+و رمز پیش‌فرض دیگر معتبر نیست. رمز جدید هش‌شده در دیتابیس D1 ذخیره می‌شود و
+نشست‌های قبلی باطل می‌شوند.
 
-## Important security note
-This is a frontend-only demo. `localStorage`, hardcoded credentials, and `btoa()` are **not secure authentication or password hashing**. The sanitization in `app.js` is intended as basic XSS protection for this demo, not production security. For a real site, use a server-side backend, HTTPS, secure password hashing (Argon2/bcrypt/scrypt), sessions, authorization checks and a database.
+## امکانات
+- ورود مدیر با رمز پیش‌فرض و قابلیت تغییر رمز در هر زمان، بدون توکن، با نشست امن و محدودیت تلاش ورود
+- مدیریت کاربر، حجم، مدت، فعال/غیرفعال و ریست مصرف
+- لینک اشتراک VLESS و Trojan روی WebSocket + TLS
+- خروجی Base64، متن ساده، Clash/Mihomo و sing-box
+- موقعیت/کشور، آی‌پی تمیز و اضطراری، SNI و Fingerprint
+- فرگمنت اپراتورهای ایران و پروفایل DNS کلودفلر، گوگل، Quad9، شکن و الکترو
+- مرکز ابزار: تعمیر کانفیگ، عیب‌یابی DNS/TLS، بررسی هوش مصنوعی، قسمت ویژه میوز و ایجنت‌ها
+- مرکز اتصال نوا: لینک رسمی کلودفلر، حساب فایرفاکس، Mozilla VPN، شکن، پروتون، سایفون، WARP و گیت‌هاب امیرنت
+- پشتیبان‌گیری و بازیابی JSON، رابط فارسی راست‌چین و موبایل
+
+نکته صادقانه: ورود فایرفاکس و اشتراک Mozilla VPN با حساب خود کاربر فعال می‌شود؛ این پنل رمز یا اشتراک کسی را دور نمی‌زند. کانفیگ‌های اشتراک از همین ورکر کلودفلر ساخته می‌شوند.
+
+## استقرار
+```bash
+npm install
+npx wrangler d1 create muse-shekan-db
+# database_id را در wrangler.toml بگذارید
+npm run deploy
+```

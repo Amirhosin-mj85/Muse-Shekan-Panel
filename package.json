@@ -1,0 +1,17 @@
+{
+  "name": "muse-shekan-panel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Muse Shekan Panel — Nova environment personal config panel on Cloudflare Workers + D1, based on Amirnet",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create muse-shekan-db",
+    "db:init": "wrangler d1 execute muse-shekan-db --remote --file=schema.sql",
+    "secret:password": "wrangler secret put ADMIN_PASSWORD"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
